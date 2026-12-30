@@ -1,0 +1,61 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to Our E-commerce Website</h1>
+
+<p>Discover and purchase your favourite products.</p>
+
+<h2>Available Products</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+
+    {% for product in products %}
+
+    <div style="
+        background:white;
+        padding:20px;
+        width:250px;
+        border-radius:10px;
+        box-shadow:0 2px 8px #ddd;
+    ">
+
+        {% if product.image_url %}
+            <img src="{{ product.image_url }}"
+                 alt="{{ product.name }}"
+                 width="210"
+                 height="150"
+                 style="object-fit:cover;">
+        {% endif %}
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.description }}</p>
+
+        <h3>₹{{ product.price }}</h3>
+
+        {% if user.is_authenticated %}
+            <a class="btn"
+               href="{% url 'buy_product' product.id %}">
+                Buy Now
+            </a>
+        {% else %}
+            <a class="btn" href="{% url 'login' %}">
+                Login to Buy
+            </a>
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+        <p>No products available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

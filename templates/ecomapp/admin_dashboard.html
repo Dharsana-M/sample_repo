@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<h3>Welcome, {{ user.username }}</h3>
+
+<h2>Registered Users</h2>
+
+<table border="1" cellpadding="10"
+       cellspacing="0" width="100%">
+
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+    </tr>
+
+    {% for person in users %}
+
+    <tr>
+        <td>{{ person.username }}</td>
+        <td>{{ person.email }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="2">No users found.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<h2>All Products</h2>
+
+<table border="1" cellpadding="10"
+       cellspacing="0" width="100%">
+
+    <tr>
+        <th>Product</th>
+        <th>Vendor</th>
+        <th>Price</th>
+    </tr>
+
+    {% for product in products %}
+
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.vendor.username }}</td>
+        <td>₹{{ product.price }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3">No products found.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

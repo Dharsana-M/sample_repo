@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Payment Successful{% endblock %}
+
+{% block content %}
+
+<h1 style="color:green;">Payment Successful!</h1>
+
+<h3>Thank you for your purchase.</h3>
+
+<p>Your payment process was completed.</p>
+
+<a class="btn" href="{% url 'home' %}">
+    Continue Shopping
+</a>
+
+{% endblock %}

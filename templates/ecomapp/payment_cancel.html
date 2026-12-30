@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Payment Cancelled{% endblock %}
+
+{% block content %}
+
+<h1 style="color:red;">Payment Cancelled</h1>
+
+<p>Your payment was not completed.</p>
+
+<p>You can try again whenever you want.</p>
+
+<a class="btn" href="{% url 'home' %}">
+    Back to Home
+</a>
+
+{% endblock %}
